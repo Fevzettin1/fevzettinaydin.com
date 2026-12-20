@@ -1,0 +1,10 @@
+{
+  "name": "Alnımda Ne Var?",
+  "short_name": "Alnımda",
+  "start_url": "./",
+  "display": "fullscreen",
+  "orientation": "portrait",
+  "background_color": "#3b2618",
+  "theme_color": "#3b2618",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}
