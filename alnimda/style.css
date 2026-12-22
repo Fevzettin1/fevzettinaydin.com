@@ -712,3 +712,8 @@ input:focus { box-shadow: inset 0 2px 4px rgba(0,0,0,.15), 0 0 0 3px var(--accen
 .ear-14 .ears::before { left: -18px; } .ear-14 .ears::after { right: -18px; transform: scaleX(-1); }
 .ear-15 .ears::before { content: ""; left: -5px; top: -8px; width: 84px; height: 48px; border: 6px solid #2b2b33; border-bottom: 0; border-radius: 42px 42px 0 0; }
 .ear-15 .ears::after { content: ""; left: -11px; top: 20px; width: 96px; height: 28px; border-radius: 9px; background: linear-gradient(90deg, #ef476f 0 14px, transparent 14px 82px, #ef476f 82px); }
+
+/* dizi adı (Dizi Karakterleri paketi) */
+.card .n small, .reveal-card .n small { display: block; font-weight: 700; opacity: .65; line-height: 1.1; margin-top: 1px; }
+.card .n small { font-size: .56rem; }
+.reveal-card .n small { font-size: .72rem; }

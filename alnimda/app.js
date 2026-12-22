@@ -376,10 +376,15 @@ function showScreen(id) {
 }
 function hideLayers() { for (const id of ['revealLayer', 'roundLayer', 'overLayer', 'menuLayer']) $('#' + id).classList.add('hidden'); }
 
-/* kartın resmi: emoji ya da (Ünlüler paketinde) fotoğraf */
+/* kartın resmi: emoji ya da (Ünlüler ve Dizi Karakterleri paketlerinde) fotoğraf */
 function picHTML(c) {
-  return c.img && /^[a-z0-9-]+\.jpg$/.test(c.img)
-    ? `<span class="e ph" style="background-image:url(unluler/${c.img})"></span>` : `<span class="e">${esc(c.e)}</span>`;
+  return c.img && /^(diziler\/)?[a-z0-9-]+\.jpg$/.test(c.img)
+    ? `<span class="e ph" style="background-image:url(${c.img.includes('/') ? '' : 'unluler/'}${c.img})"></span>` : `<span class="e">${esc(c.e)}</span>`;
+}
+
+/* kartın adı, varsa altında dizisi */
+function nameHTML(c) {
+  return `<span class="n">${esc(c.n)}${c.d ? `<small>${esc(c.d)}</small>` : ''}</span>`;
 }
 
 function puppetHTML(p, card, extra) {
@@ -533,7 +538,7 @@ function openCards() {
 }
 function renderCards() {
   $('#cardsGrid').innerHTML = ANV_PACKS[$('#cardsPack').value].cards
-    .map(c => `<div class="card">${picHTML(c)}<span class="n">${esc(c.n)}</span></div>`).join('');
+    .map(c => `<div class="card">${picHTML(c)}${nameHTML(c)}</div>`).join('');
   $('#cardsGrid').scrollTop = 0;
 }
 
@@ -702,7 +707,7 @@ function renderBoard() {
   board.innerHTML = g.board.map((c, i) => `
     <button class="card ${elim.has(i) ? 'down' : ''} ${S.guessSel === i ? 'sel' : ''} ${i === myCard ? 'mine' : ''}" data-i="${i}">
       ${dots[i] ? `<span class="dots">${dots[i].map(c => `<i style="background:${c}"></i>`).join('')}</span>` : ''}
-      ${picHTML(c)}<span class="n">${esc(c.n)}</span>
+      ${picHTML(c)}${nameHTML(c)}
     </button>`).join('');
   let title = 'Senin tahtan';
   if (!inRound) title = 'Tahta (izliyorsun)';
@@ -791,7 +796,7 @@ function renderReveal() {
   pup.className = 'reveal-puppet';
   pup.innerHTML = puppetHTML(p, pc);
   cardEl.className = 'reveal-card';
-  cardEl.innerHTML = `${picHTML(c)}<span class="n">${esc(c.n)}</span>`;
+  cardEl.innerHTML = `${picHTML(c)}${nameHTML(c)}`;
 
   if (r.stage === 'drum') {
     $('#revealTitle').innerHTML = `🥁 ${esc(p.name)} tahmin ediyor…`;
