@@ -11,7 +11,7 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🃏</text></svg>">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon.svg">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 
@@ -60,8 +60,8 @@
     </header>
 
     <div class="panel invite">
-      <div>📱 Diğer oyuncular telefonlarından şu adresi açsın:</div>
-      <div id="joinUrls" class="urls"></div>
+      <div>📱 Arkadaşlarını davet et, linke dokununca odaya gelirler.</div>
+      <button class="btn primary share-btn" id="shareBtn">📤 Oda linkini paylaş</button>
     </div>
 
     <div class="panel">
@@ -73,6 +73,7 @@
       <h3>Ayarlar <span id="hostNote" class="muted"></span></h3>
       <div class="set-label">Kart paketleri</div>
       <div id="packList" class="pack-list"></div>
+      <button class="btn cards-btn" data-open="cards">👁️ Kategorilerdeki kartları gör</button>
       <div class="set-grid">
         <label>Tur sayısı
           <select id="setRounds"></select>
@@ -181,6 +182,15 @@
   </div>
 </div>
 
+<div id="cardsLayer" class="layer hidden" data-close>
+  <div class="modal cards-modal">
+    <h2>Kategorideki kartlar</h2>
+    <select id="cardsPack" aria-label="Kategori"></select>
+    <div id="cardsGrid" class="cards-grid"></div>
+    <button class="btn primary" data-close>Kapat</button>
+  </div>
+</div>
+
 <div id="rulesLayer" class="layer hidden" data-close>
   <div class="modal">
     <h2>📖 Nasıl oynanır?</h2>
@@ -194,6 +204,8 @@
       <li>Ne kadar az sırada bilirsen o kadar çok puan: 120'den başlar, her ek sıra −15 (en az 20). Turda ilk bilen +25 bonus alır.</li>
       <li>Herkes kartını bilince tur biter. Tüm turlar bitince en çok puanı olan taç giyer 👑</li>
     </ol>
+    <p class="muted">Oyuncu sırası oyun başında rastgele belirlenir ve oyun bitene kadar değişmez. Her turu sıradaki oyuncu başlatır.</p>
+    <p class="muted"><a href="unluler/kaynaklar.html" target="_blank" rel="noopener">Ünlü fotoğraflarının kaynakları ve lisansları</a></p>
     <p class="muted">İpucu: Tahtadaki küçük renkli noktalar diğer oyuncuların kartlarını gösterir — cevap verirken işine yarar.</p>
     <button class="btn primary" data-close>Anladım</button>
   </div>
@@ -205,9 +217,9 @@
 <div id="conn" class="conn hidden">Bağlantı koptu, yeniden bağlanılıyor… <button id="connQuit" class="conn-quit">Ana menü</button></div>
 
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
-<script src="packs.js"></script>
-<script src="engine.js"></script>
-<script src="net.js"></script>
-<script src="app.js"></script>
+<script src="packs.js?v=3"></script>
+<script src="engine.js?v=3"></script>
+<script src="net.js?v=3"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>

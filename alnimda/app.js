@@ -2,18 +2,26 @@
 /* Alnımda Ne Var? — istemci */
 
 const COLORS = ['#e76f51', '#f4a261', '#e9c46a', '#2a9d8f', '#3d7ea6', '#8ab17d', '#b56576', '#8e6bb0', '#ff8fab', '#a0826d',
-  '#264653', '#06d6a0', '#ef476f', '#ffd166', '#00b4d8', '#6d597a', '#e0e1dd', '#495057'];
-const HATS = ['', '🎩', '👑', '🎀', '🧢', '👒', '🌸', '🎓', '⛑️', '🌻', '🍄', '🎃', '⭐', '🦋', '🐣', '🍒', '🧁', '🌈', '🍓', '🍀'];
-const ACCS = ['', '§bow', '🍭', '🎈', '☕', '🌹', '🎸', '🍕', '🧸', '🔮', '⚽', '🍦', '🎤', '📚', '🍩', '🌂', '🍉', '🎁', '🏀', '🎮'];
+  '#264653', '#06d6a0', '#ef476f', '#ffd166', '#00b4d8', '#6d597a', '#e0e1dd', '#495057',
+  '#f72585', '#7209b7', '#4361ee', '#4cc9f0', '#80ed99', '#2d6a4f', '#ffb4a2', '#d4a373', '#7f5539', '#9ef01a', '#ff7b00', '#14213d'];
+const HAIR_COLORS = ['#4a2c17', '#17120f', '#8a5a2b', '#e3b04b', '#f5e6b8', '#b5421c', '#d62828', '#ff70a6', '#8338ec', '#3a86ff', '#2a9d5c', '#c9ccd1'];
+// yeni seçenekleri hep SONA ekle: kayıtlı kuklalar sıra numarasıyla saklanır
+const HATS = ['', '🎩', '👑', '🎀', '🧢', '👒', '🌸', '🎓', '⛑️', '🌻', '🍄', '🎃', '⭐', '🦋', '🐣', '🍒', '🧁', '🌈', '🍓', '🍀',
+  '🍍', '🌹', '🌺', '🐸', '🐙', '🦆', '🐌', '🦔', '🍔', '🍕', '🎂', '🍩', '🥐', '☁️', '⚡', '🔥', '❄️', '🌙', '💡', '🚀', '🛸'];
+const ACCS = ['', '§bow', '🍭', '🎈', '☕', '🌹', '🎸', '🍕', '🧸', '🔮', '⚽', '🍦', '🎤', '📚', '🍩', '🌂', '🍉', '🎁', '🏀', '🎮',
+  '🗡️', '🛡️', '🏹', '🔭', '🎻', '🎺', '🥁', '🏆', '💎', '💐', '🔦', '🔔', '📷', '🥤', '🌭', '🌮', '🍿', '🥕', '🍌', '🐈', '🦜', '🐠', '🎨', '🛹'];
 // kukla özelleştirme kategorileri (sıra = ekrandaki sıra)
 const CATS = [
-  { k: 'c', name: 'Renk', ico: '🎨', type: 'color' },
+  { k: 'c', name: 'Renk', ico: '🎨', type: 'color', colors: COLORS },
+  { k: 's', name: 'Saç', ico: '💇', type: 'css', items: ['Yok', 'Kısa', 'Kâküllü', 'Uzun', 'Kıvırcık', 'Mohikan', 'Atkuyruklu', 'Topuz', 'Dikenli', 'Afro', 'Yana taralı', 'Örgülü'] },
+  { k: 'r', name: 'Saç rengi', ico: '🖌️', type: 'color', colors: HAIR_COLORS },
   { k: 'h', name: 'Şapka & Taç', ico: '🎩', type: 'emoji', items: HATS },
-  { k: 'k', name: 'Kulak & Boynuz', ico: '🐰', type: 'css', items: ['Yok', 'Kedi', 'Ayı', 'Tavşan', 'Köpek', 'Fare', 'Anten', 'Şeytan'] },
-  { k: 'e', name: 'Gözler', ico: '👀', type: 'css', zoom: true, items: ['Normal', 'Kocaman', 'Uykulu', 'Mutlu', 'Göz kırpan', 'Kalp', 'Yıldız', 'Tek göz', 'Kirpikli'] },
-  { k: 'm', name: 'Ağız', ico: '👄', type: 'css', zoom: true, items: ['Gülümseme', 'Kahkaha', 'Dil çıkarma', 'Şaşkın', 'Sırıtma', 'Vampir', 'Tavşan dişi', 'Düz', 'Kedi'] },
-  { k: 'f', name: 'Yüz & Gözlük', ico: '🕶️', type: 'css', zoom: true, items: ['Yok', 'Gözlük', 'Güneş gözlüğü', 'Monokl', 'Göz bandı', 'Al yanak', 'Bıyık', 'Çil', 'Yara bandı', 'Maske'] },
-  { k: 'p', name: 'Desen', ico: '🧶', type: 'css', zoom: true, items: ['Düz', 'Benekli', 'Çizgili', 'Açık yüz', 'Yıldızlı', 'Kareli'] },
+  { k: 'k', name: 'Kulak & Boynuz', ico: '🐰', type: 'css', items: ['Yok', 'Kedi', 'Ayı', 'Tavşan', 'Köpek', 'Fare', 'Anten', 'Şeytan', 'Panda', 'Fil', 'Tilki', 'Boğa', 'Elf', 'Geyik', 'Koç', 'Kulaklık'] },
+  { k: 'e', name: 'Gözler', ico: '👀', type: 'css', zoom: true, items: ['Normal', 'Kocaman', 'Uykulu', 'Mutlu', 'Göz kırpan', 'Kalp', 'Yıldız', 'Tek göz', 'Kirpikli', 'Kızgın', 'Şaşı', 'Kedi gözü', 'Baygın', 'Yukarı bakan', 'Mavi', 'Yeşil', 'Ağlayan', 'Üç gözlü', 'Düğme'] },
+  { k: 'q', name: 'Kaş', ico: '🤨', type: 'css', zoom: true, items: ['Yok', 'Düz', 'Kızgın', 'Üzgün', 'Tek kaş havada', 'Kalın', 'Bitişik', 'Kavisli'] },
+  { k: 'm', name: 'Ağız', ico: '👄', type: 'css', zoom: true, items: ['Gülümseme', 'Kahkaha', 'Dil çıkarma', 'Şaşkın', 'Sırıtma', 'Vampir', 'Tavşan dişi', 'Düz', 'Kedi', 'Üzgün', 'Dişli sırıtış', 'Dalgalı', 'Rujlu', 'Fermuar', 'Emzik', 'Sakız balonu', 'Öpücük', 'Köpek balığı'] },
+  { k: 'f', name: 'Yüz & Gözlük', ico: '🕶️', type: 'css', zoom: true, items: ['Yok', 'Gözlük', 'Güneş gözlüğü', 'Monokl', 'Göz bandı', 'Al yanak', 'Bıyık', 'Çil', 'Yara bandı', 'Maske', 'Kalp gözlük', '3D gözlük', 'Palyaço burnu', 'Kedi bıyığı', 'Sakal', 'Keçi sakalı', 'Domuz burnu', 'Yüz boyası', 'Cerrahi maske', 'Ben', 'Kayak gözlüğü'] },
+  { k: 'p', name: 'Desen', ico: '🧶', type: 'css', zoom: true, items: ['Düz', 'Benekli', 'Çizgili', 'Açık yüz', 'Yıldızlı', 'Kareli', 'Kalpli', 'Zebra', 'Leopar', 'Gökkuşağı', 'İki renkli', 'Gün batımı', 'Kamuflaj', 'Galaksi', 'Konfeti', 'Karpuz', 'Buzlu', 'Yama'] },
   { k: 'a', name: 'Eşya', ico: '🎈', type: 'emoji', items: ACCS },
 ];
 const ANSWERS = { yes: 'Evet ✅', no: 'Hayır ❌', maybe: 'Bilmem 🤷' };
@@ -24,7 +32,7 @@ function normAv(a) {
   a = a || {};
   const o = {};
   for (const c of CATS) {
-    const n = c.type === 'color' ? COLORS.length : c.items.length;
+    const n = (c.colors || c.items).length;
     const v = Number.isInteger(a[c.k]) ? a[c.k] : 0;
     o[c.k] = v >= 0 && v < n ? v : 0;
   }
@@ -229,6 +237,17 @@ Net.on({
   lost(msg) { sessionLost(msg); },
 });
 
+/* davet: telefonda paylaşım menüsü, desteklenmiyorsa linki kopyala */
+async function shareRoom() {
+  const url = roomUrl(S.code);
+  if (navigator.share) {
+    try { await navigator.share({ title: 'Alnımda Ne Var?', text: `Alnımda Ne Var? oyununa katıl! Oda kodu: ${S.code}`, url }); return; }
+    catch (e) { if (e && e.name === 'AbortError') return; }
+  }
+  try { await navigator.clipboard.writeText(url); toast('Davet linki kopyalandı'); }
+  catch (e) { prompt('Davet linkini kopyala:', url); }
+}
+
 function connect() { Net.subscribe(S.token); }
 
 function roomUrl(code) { return location.origin + location.pathname + (code ? '?room=' + code : ''); }
@@ -283,7 +302,7 @@ function onState(s) {
   if (!g || g.turnPid !== s.you || g.reveal || s.phase !== 'playing') { S.guessMode = false; S.guessSel = null; }
 
   if (s.phase === 'lobby') { showScreen('lobby'); hideLayers(); renderLobby(); }
-  else { showScreen('game'); $('#customLayer').classList.add('hidden'); renderGame(); }
+  else { showScreen('game'); $('#customLayer').classList.add('hidden'); $('#cardsLayer').classList.add('hidden'); renderGame(); }
 }
 
 function sounds(prev, s) {
@@ -336,7 +355,7 @@ function turnSplash(pid) {
   el.style.setProperty('--tc', mine ? 'var(--accent)' : COLORS[normAv(p.avatar).c]);
   el.innerHTML = `${puppetHTML(p, mine ? '?' : cardFor(p), { cls: 'talking' })}
     <div class="ts-band">${mine ? '🎤 SIRA SENDE!' : `🎤 ${esc(p.name)} soruyor`}
-    <small>${mine ? 'Alnındaki kart hakkında soru sor' : 'Onun sorusunu cevapla'}</small></div>`;
+    <small>${mine ? 'Alnındaki kart hakkında soru sor' : 'Onun sorusunu cevapla'}</small><small>⏭ ${nextText()}</small></div>`;
   el.classList.remove('show'); void el.offsetWidth; el.classList.add('show');
   clearTimeout(splashTimer);
   splashTimer = setTimeout(() => el.classList.remove('show'), 1900);
@@ -357,20 +376,26 @@ function showScreen(id) {
 }
 function hideLayers() { for (const id of ['revealLayer', 'roundLayer', 'overLayer', 'menuLayer']) $('#' + id).classList.add('hidden'); }
 
+/* kartın resmi: emoji ya da (Ünlüler paketinde) fotoğraf */
+function picHTML(c) {
+  return c.img && /^[a-z0-9-]+\.jpg$/.test(c.img)
+    ? `<span class="e ph" style="background-image:url(unluler/${c.img})"></span>` : `<span class="e">${esc(c.e)}</span>`;
+}
+
 function puppetHTML(p, card, extra) {
   const a = normAv(p.avatar);
   let cardHTML = '';
   if (card === '?') cardHTML = '<div class="pcard unknown">?</div>';
-  else if (card) cardHTML = `<div class="pcard"><span class="e">${card.e}</span><span class="n">${esc(card.n)}</span></div>`;
+  else if (card) cardHTML = `<div class="pcard">${picHTML(card)}<span class="n">${esc(card.n)}</span></div>`;
   const hat = (extra && extra.hat) || HATS[a.h] || '';
   const acc = ACCS[a.a];
   const accHTML = !acc ? '' : acc === '§bow' ? '<div class="bow"></div>' : `<div class="acc">${acc}</div>`;
-  const cls = `pat-${a.p} ear-${a.k} eye-${a.e} mouth-${a.m} face-${a.f}`;
-  return `<div class="puppet ${cls} ${card ? '' : 'nocard'} ${(extra && extra.cls) || ''}" style="--c:${COLORS[a.c]}">
+  const cls = `pat-${a.p} ear-${a.k} eye-${a.e} mouth-${a.m} face-${a.f} hair-${a.s} brow-${a.q}`;
+  return `<div class="puppet ${cls} ${card ? '' : 'nocard'} ${(extra && extra.cls) || ''}" style="--c:${COLORS[a.c]};--h:${HAIR_COLORS[a.r]}">
     <div class="ears"></div>
     ${hat ? `<div class="hat">${hat}</div>` : ''}
     ${cardHTML}
-    <div class="head"><div class="eyes"><i></i><i></i></div><div class="mouth"></div><div class="face"></div></div>
+    <div class="head"><div class="hair"></div><div class="brow"></div><div class="eyes"><i></i><i></i></div><div class="mouth"></div><div class="face"></div></div>
     ${accHTML}
   </div>`;
 }
@@ -388,21 +413,21 @@ function renderHome() { syncCustomizer(); }
 
 /* ---------- kukla düzenleyici (girişte ve lobide aynı öğe kullanılır) ---------- */
 function curLabel(c, i) {
-  if (c.type === 'color') return `<i class="sw" style="background:${COLORS[i]}"></i>`;
+  if (c.type === 'color') return `<i class="sw" style="background:${c.colors[i]}"></i>`;
   const it = c.items[i];
   if (c.type === 'emoji') return it === '§bow' ? 'Papyon' : (it || 'Yok');
   return esc(it);
 }
 function optsHTML(c, a) {
   if (c.type === 'color') {
-    return COLORS.map((col, i) => `<button class="opt sw-opt" data-av="c" data-i="${i}" style="--c:${col}" aria-label="renk ${i + 1}"></button>`).join('');
+    return c.colors.map((col, i) => `<button class="opt sw-opt" data-av="${c.k}" data-i="${i}" style="--c:${col}" aria-label="renk ${i + 1}"></button>`).join('');
   }
   if (c.type === 'emoji') {
     return c.items.map((it, i) => `<button class="opt emo" data-av="${c.k}" data-i="${i}" title="${it === '§bow' ? 'Papyon' : ''}">${
       it === '§bow' ? '<span class="bow solo"></span>' : (it || '<span class="none">∅</span>')}</button>`).join('');
   }
   return c.items.map((name, i) => {
-    const av = { c: a.c, [c.k]: i };
+    const av = { c: a.c, r: a.r, [c.k]: i };
     return `<button class="opt pv" data-av="${c.k}" data-i="${i}"><span class="mp">${puppetHTML({ avatar: av }, null)}</span><small>${esc(name)}</small></button>`;
   }).join('');
 }
@@ -422,7 +447,8 @@ function buildCustomizer() {
 }
 function syncCustomizer() {
   const a = S.avatar = normAv(S.avatar);
-  const rebuild = S.custBuiltC !== a.c;
+  const tint = a.c + '|' + a.r; // önizlemeler bu renklerle çizilir
+  const rebuild = S.custBuiltC !== tint;
   for (const c of CATS) {
     const box = document.querySelector(`[data-opts="${c.k}"]`);
     if (!box) continue;
@@ -430,7 +456,7 @@ function syncCustomizer() {
     for (const b of box.children) b.classList.toggle('on', +b.dataset.i === a[c.k]);
     document.querySelector(`[data-cat="${c.k}"] .cur`).innerHTML = curLabel(c, a[c.k]);
   }
-  S.custBuiltC = a.c;
+  S.custBuiltC = tint;
   $('#homePuppet').innerHTML = puppetHTML({ avatar: a }, '?', { cls: 'big' });
   for (const el of $$('.av-preview')) el.innerHTML = puppetHTML({ avatar: a }, null);
 }
@@ -455,9 +481,9 @@ function avatarChanged() {
 function randomAvatar() {
   const a = {};
   for (const c of CATS) {
-    const n = c.type === 'color' ? COLORS.length : c.items.length;
+    const n = (c.colors || c.items).length;
     // yüz ve eşya için "yok" seçeneği daha sık gelsin, kukla fazla kalabalık olmasın
-    a[c.k] = (c.k === 'f' || c.k === 'a' || c.k === 'k') && Math.random() < 0.4 ? 0 : Math.floor(Math.random() * n);
+    a[c.k] = 'fakshq'.includes(c.k) && Math.random() < 0.4 ? 0 : Math.floor(Math.random() * n);
   }
   S.avatar = a;
   avatarChanged();
@@ -467,15 +493,6 @@ function randomAvatar() {
 function renderLobby() {
   const s = S.state, host = isHost();
   $('#lobbyCode').textContent = s.code;
-  const urls = [roomUrl(s.code)];
-  const more = urls.length > 1
-    ? `<details class="more-urls"><summary>Açılmazsa diğer adresleri dene (${urls.length - 1})</summary>${urls.slice(1).map(u => `<code>${esc(u)}</code>`).join('')}</details>`
-    : '';
-  if ($('#joinUrls').dataset.k !== urls.join()) {
-    $('#joinUrls').dataset.k = urls.join();
-    $('#joinUrls').innerHTML = `<code class="main">${esc(urls[0])}</code>` + more +
-      `<div class="muted">ya da adresi açıp <b>${s.code}</b> koduyla katılsın.</div>`;
-  }
   $('#playerCount').textContent = `(${s.players.length}/8)`;
   $('#lobbyPlayers').innerHTML = s.players.map(p => `
     <div class="lp ${p.online ? '' : 'off'}">
@@ -505,6 +522,19 @@ function renderLobby() {
   $('#startNote').textContent = online < 2
     ? 'Başlamak için en az 2 oyuncu gerekli — eşinin katılmasını bekle 💛'
     : (host ? 'Herkes hazırsa başlat!' : 'Oda sahibinin başlatması bekleniyor…');
+}
+
+/* lobide kategorilerin içeriğini gösterir (seçimi değiştirmez) */
+function openCards() {
+  const sel = $('#cardsPack');
+  sel.innerHTML = S.info.packs.map(p => `<option value="${p.key}">${p.emoji} ${esc(p.name)} (${p.count})</option>`).join('');
+  sel.value = S.state.settings.packs[0];
+  renderCards();
+}
+function renderCards() {
+  $('#cardsGrid').innerHTML = ANV_PACKS[$('#cardsPack').value].cards
+    .map(c => `<div class="card">${picHTML(c)}<span class="n">${esc(c.n)}</span></div>`).join('');
+  $('#cardsGrid').scrollTop = 0;
 }
 
 function fillSelect(sel, opts, val, enabled) {
@@ -548,6 +578,14 @@ function renderGame() {
   renderGameOver();
 }
 
+/* sıra bitince kime geçecek */
+function nextText() {
+  const s = S.state, g = s.game, n = g && playerById(g.nextPid);
+  if (!n) return '';
+  if (n.id === g.turnPid) return n.id === s.you ? 'Sıra yine sende kalacak' : `Sıra yine ${esc(n.name)} oyuncusunda kalacak`;
+  return n.id === s.you ? 'Sonraki: <b>SEN</b>, hazırlan!' : `Sonraki: <b>${esc(n.name)}</b>`;
+}
+
 /* üst çubukta her zaman görünen "sıra kimde" etiketi */
 function renderTurnChip() {
   const s = S.state, g = s.game, chip = $('#turnChip');
@@ -563,19 +601,23 @@ function renderSeats() {
   const s = S.state, g = s.game;
   const box = $('#seats');
   box.classList.toggle('playing', s.phase === 'playing' && !!g.turnPid);
-  box.innerHTML = s.players.map(p => {
+  // oyuncular masada sıra düzeninde dizilir
+  const pos = p => { const i = (s.order || []).indexOf(p.id); return i < 0 ? 99 : i; };
+  box.innerHTML = s.players.slice().sort((a, b) => pos(a) - pos(b)).map(p => {
+    const next = s.phase === 'playing' && g.nextPid === p.id && g.nextPid !== g.turnPid;
     const active = g.turnPid === p.id && s.phase === 'playing';
     const badge = p.status === 'won' ? '✅' : p.status === 'spect' ? '👀' : '';
     const sub = s.phase === 'playing' && p.status === 'playing'
       ? `${p.score} puan · ${p.left} kart`
       : `${p.score + (s.phase === 'playing' ? p.pts : 0)} puan`;
     return `<div class="seat ${active ? 'active' : ''} ${p.online ? '' : 'off'} ${p.status || ''} ${p.id === s.you ? 'me' : ''}" data-seat="${p.id}" style="--tc:${colorOf(p)}">
-      ${active ? `<div class="turn-tag">${p.id === s.you ? '🎤 SEN' : '🎤 SIRADA'}</div>` : ''}
+      ${active ? `<div class="turn-tag">${p.id === s.you ? '🎤 SEN' : '🎤 SORUYOR'}</div>` : ''}
       ${p.answer && !active ? `<div class="bubble ${p.answer}">${ANSWERS[p.answer]}</div>` : ''}
       ${badge ? `<span class="badge">${badge}</span>` : ''}
       ${puppetHTML(p, cardFor(p), { cls: active ? 'talking' : '' })}
       <div class="nm">${esc(p.name)}</div>
       <div class="sc">${sub}</div>
+      ${next ? '<div class="next-tag">⏭ SONRAKİ</div>' : ''}
     </div>`;
   }).join('');
 }
@@ -602,6 +644,8 @@ function renderBanner() {
           : 'Cevap ver: sesli söyle ya da aşağıdaki butonlara bas';
     text = `<span class="big-turn">🎤 <span class="name-pill">${esc(tp.name)}</span> soruyor</span>Sıra onda, sen cevap veriyorsun<small>${extra}</small>`;
   }
+  const nt = s.phase === 'playing' ? nextText() : '';
+  if (nt) text += `<div class="next-line">⏭ ${nt}</div>`;
   $('#bannerText').innerHTML = text;
   $('#timerBar').parentElement.classList.toggle('hidden', !(s.phase === 'playing' && g.turnLeft !== null && !g.reveal));
   updateTimer();
@@ -658,7 +702,7 @@ function renderBoard() {
   board.innerHTML = g.board.map((c, i) => `
     <button class="card ${elim.has(i) ? 'down' : ''} ${S.guessSel === i ? 'sel' : ''} ${i === myCard ? 'mine' : ''}" data-i="${i}">
       ${dots[i] ? `<span class="dots">${dots[i].map(c => `<i style="background:${c}"></i>`).join('')}</span>` : ''}
-      <span class="e">${c.e}</span><span class="n">${esc(c.n)}</span>
+      ${picHTML(c)}<span class="n">${esc(c.n)}</span>
     </button>`).join('');
   let title = 'Senin tahtan';
   if (!inRound) title = 'Tahta (izliyorsun)';
@@ -689,7 +733,7 @@ function renderActions() {
     html = `
       <div class="hint">Emin misin? Yanlışsa kuklan patlar ve sıra geçer!</div>
       <div class="row"><button class="btn" id="guessCancel">✖ Vazgeç</button>
-      <button class="btn primary" id="guessGo" ${c ? '' : 'disabled'}>${c ? `🎯 Ben ${c.e} ${esc(c.n)}!` : 'Bir kart seç'}</button></div>`;
+      <button class="btn primary" id="guessGo" ${c ? '' : 'disabled'}>${c ? `🎯 Ben ${esc((c.e + ' ' + c.n).trim())}!` : 'Bir kart seç'}</button></div>`;
   } else if (mode === 'answer') {
     const tp = playerById(g.turnPid);
     const a = m && m.answer;
@@ -747,7 +791,7 @@ function renderReveal() {
   pup.className = 'reveal-puppet';
   pup.innerHTML = puppetHTML(p, pc);
   cardEl.className = 'reveal-card';
-  cardEl.innerHTML = `<span class="e">${c.e}</span><span class="n">${esc(c.n)}</span>`;
+  cardEl.innerHTML = `${picHTML(c)}<span class="n">${esc(c.n)}</span>`;
 
   if (r.stage === 'drum') {
     $('#revealTitle').innerHTML = `🥁 ${esc(p.name)} tahmin ediyor…`;
@@ -807,7 +851,7 @@ function renderRoundEnd() {
     const c = p.card !== null ? g.board[p.card] : null;
     const how = p.status === 'won' ? `${p.turns}. sırasında bildi` : 'bilemedi';
     return `<div class="rl-row">${puppetHTML(p, c)}
-      <div class="info"><b>${esc(p.name)}</b><small>${c ? c.e + ' ' + esc(c.n) : ''} · ${how}</small></div>
+      <div class="info"><b>${esc(p.name)}</b><small>${c ? esc((c.e + ' ' + c.n).trim()) : ''} · ${how}</small></div>
       <div class="pts"><span class="plus">+${p.pts}</span><small>toplam ${p.score}</small></div></div>`;
   }).join('');
   const last = s.round >= s.settings.rounds;
@@ -882,6 +926,7 @@ document.addEventListener('click', e => {
   const open = t.closest('[data-open]');
   if (open) {
     if (open.dataset.open === 'custom') { placeCustomizer('modal'); syncCustomizer(); }
+    if (open.dataset.open === 'cards') openCards();
     $('#' + open.dataset.open + 'Layer').classList.remove('hidden');
     if (open.dataset.open === 'rules') $('#menuLayer').classList.add('hidden');
     return;
@@ -943,6 +988,7 @@ document.addEventListener('click', e => {
   switch (t.closest('button') && t.closest('button').id) {
     case 'createBtn': join(true); break;
     case 'joinBtn': join(false); break;
+    case 'shareBtn': shareRoom(); break;
     case 'startBtn': act('start'); break;
     case 'guessBtn': Snd.play('guessmode'); S.guessMode = true; S.guessSel = null; S.actionKey = ''; renderBanner(); renderBoard(); renderActions(); break;
     case 'guessCancel': S.guessMode = false; S.guessSel = null; S.actionKey = ''; renderBanner(); renderBoard(); renderActions(); break;
@@ -1010,6 +1056,7 @@ document.addEventListener('keydown', e => {
 });
 
 document.addEventListener('change', e => {
+  if (e.target.id === 'cardsPack') { renderCards(); return; }
   if (!isHost()) return;
   if (e.target.id === 'setRounds') sendSettings({ rounds: +e.target.value });
   if (e.target.id === 'setTime') sendSettings({ turnTime: +e.target.value });

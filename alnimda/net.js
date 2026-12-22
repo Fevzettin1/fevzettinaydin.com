@@ -9,7 +9,7 @@
 
 const E = root.ANV_ENGINE;
 const PREFIX = 'alnimda-ne-var-p' + E.PROTO + '-';
-const HOST_KEY = 'anv_host';           // ev sahibinin oda kaydı (sayfa yenilenirse devam için)
+const HOST_KEY = 'anv_host' + E.PROTO;           // ev sahibinin oda kaydı (sayfa yenilenirse devam için)
 const HOST_MAX_AGE = 6 * 3600 * 1000;
 const REQ_TIMEOUT = 10000;
 const CONNECT_TIMEOUT = 15000;

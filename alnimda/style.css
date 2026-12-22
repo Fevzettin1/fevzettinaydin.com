@@ -136,14 +136,7 @@ input:focus { box-shadow: inset 0 2px 4px rgba(0,0,0,.15), 0 0 0 3px var(--accen
 .panel { background: rgba(0,0,0,.22); border-radius: var(--radius); padding: 14px; }
 .panel h3 { margin: 0 0 10px; font-size: 1rem; }
 .invite { font-size: .95rem; }
-.urls { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
-.urls code {
-  background: var(--paper); color: var(--ink); border-radius: 10px; padding: 8px 10px; font-size: 1rem; font-weight: 800; word-break: break-all;
-  user-select: all; font-size: .85rem;
-}
-.urls code.main { font-size: 1.05rem; }
-.more-urls summary { cursor: pointer; color: var(--paper2); font-size: .85rem; margin: 2px 0; }
-.more-urls code { display: block; margin-top: 6px; opacity: .85; }
+.share-btn { width: 100%; margin-top: 10px; }
 .lobby-players { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
 .lp { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 86px; position: relative; padding-top: 30px; }
 .lp .nm { font-weight: 800; font-size: .9rem; max-width: 86px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -594,3 +587,128 @@ input:focus { box-shadow: inset 0 2px 4px rgba(0,0,0,.15), 0 0 0 3px var(--accen
 .bow::before { content: ""; position: absolute; inset: 0; background: #e63946; clip-path: polygon(0 0, 50% 38%, 100% 0, 100% 100%, 50% 62%, 0 100%); }
 .bow::after { content: ""; position: absolute; left: 50%; top: 50%; width: 8px; height: 8px; border-radius: 3px; background: #a4161a; transform: translate(-50%, -50%); }
 .bow.solo { position: relative; left: auto; bottom: auto; transform: none; display: block; }
+
+/* fotoğraflı kartlar (Ünlüler) */
+.e.ph { display: block; flex: 0 0 auto; background: #cbb98f center / cover no-repeat; border-radius: 8px; }
+.card .e.ph { width: 58px; height: 58px; }
+.puppet .pcard .e.ph { width: 32px; height: 31px; border-radius: 4px; }
+.reveal-card .e.ph { width: 100px; height: 100px; }
+.reveal-card .n { text-align: center; line-height: 1.1; padding: 0 4px; }
+
+/* sıradaki oyuncu */
+.next-tag { margin-top: 3px; padding: 2px 8px; border-radius: 9px; background: var(--paper); color: var(--ink); font-weight: 900; font-size: .68rem; white-space: nowrap; }
+.next-line { display: inline-block; margin-top: 6px; padding: 2px 12px; border-radius: 12px; background: rgba(0,0,0,.3); font-size: .88rem; font-weight: 700; }
+
+/* kategori içeriği penceresi */
+.cards-btn { width: 100%; margin-bottom: 14px; font-size: .92rem; }
+.cards-modal { max-width: 560px; }
+.cards-modal select { padding: 11px 10px; font-weight: 800; }
+.cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: 8px; overflow-y: auto; min-height: 120px; max-height: 58dvh; padding: 2px 2px 6px; }
+
+/* ================= kukla: ek seçenekler ================= */
+/* desenler */
+.pat-6 .head { background: radial-gradient(circle at 30% 25%, rgba(255,255,255,.25), transparent 40%), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 9 1 5a2.3 2.3 0 0 1 4-2.6A2.3 2.3 0 0 1 9 5z' fill='%23fff' fill-opacity='.55'/%3E%3C/svg%3E") 4px 2px / 15px 15px, var(--c); }
+.pat-7 .head { background: radial-gradient(circle at 30% 25%, rgba(255,255,255,.25), transparent 40%), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 30'%3E%3Cpath d='M0 4q10 6 20 0t20 0v5q-10 5-20 1T0 9zM0 19q10-6 20 0t20 0v4q-10-5-20 0t-20 0z' fill='%23000' fill-opacity='.5'/%3E%3C/svg%3E") 0 0 / 40px 30px, var(--c); }
+.pat-8 .head { background: radial-gradient(circle at 30% 25%, rgba(255,255,255,.25), transparent 40%), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='%233b2006' stroke-opacity='.7' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M4 7a4 4 0 0 1 6-3M11 8a4 4 0 0 1-5 3M15 18a4 4 0 0 1 6-3M22 19a4 4 0 0 1-5 3M18 6h.1M5 19h.1'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 24px 24px, var(--c); }
+.pat-9 .head { background: radial-gradient(circle at 30% 25%, rgba(255,255,255,.25), transparent 40%), linear-gradient(#ff595e 0 17%, #ff924c 17% 33%, #ffca3a 33% 50%, #8ac926 50% 67%, #1982c4 67% 83%, #6a4c93 83%); }
+.pat-10 .head { background: radial-gradient(circle at 30% 25%, rgba(255,255,255,.25), transparent 40%), linear-gradient(90deg, transparent 50%, rgba(255,255,255,.55) 50%), var(--c); }
+.pat-11 .head { background: radial-gradient(circle at 30% 25%, rgba(255,255,255,.25), transparent 40%), linear-gradient(transparent 15%, #ffd166 60%, #ef476f), var(--c); }
+.pat-12 .head { background: radial-gradient(circle at 30% 25%, rgba(255,255,255,.25), transparent 40%), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M3 6q8-7 14 0t-2 9-12-1zM25 20q9-5 13 2t-6 8-7-10z' fill='%232f3e1f' fill-opacity='.65'/%3E%3Cpath d='M22 3q7-3 12 2t-5 7-7-9zM4 26q7-6 11 0t-4 9-7-9z' fill='%23c2b280' fill-opacity='.7'/%3E%3C/svg%3E") 0 0 / 40px 40px, var(--c); }
+.pat-13 .head { background: radial-gradient(circle, #fff 0 1px, transparent 1.6px) 0 0 / 13px 17px, radial-gradient(circle, #ffe9a8 0 1.4px, transparent 2px) 6px 5px / 23px 19px, radial-gradient(circle at 70% 30%, #b5179e, transparent 50%), radial-gradient(circle at 25% 75%, #4361ee, transparent 55%), #1b1036; }
+.pat-14 .head { background: radial-gradient(circle at 30% 25%, rgba(255,255,255,.25), transparent 40%), radial-gradient(circle, #ffd60a 0 2.4px, transparent 3px) 0 0 / 19px 19px, radial-gradient(circle, #fff 0 2.4px, transparent 3px) 9px 5px / 21px 17px, radial-gradient(circle, #00b4d8 0 2.4px, transparent 3px) 4px 11px / 17px 23px, var(--c); }
+.pat-15 .head { background: radial-gradient(circle at 30% 25%, rgba(255,255,255,.25), transparent 40%), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 4q2 3 0 5-2-2 0-5zM15 13q2 3 0 5-2-2 0-5z' fill='%232b1210'/%3E%3C/svg%3E") 0 0 / 20px 20px, linear-gradient(#ef5a6f 80%, #f6f3d7 80% 86%, #3a9b4b 86%); }
+.pat-16 .head { background: linear-gradient(125deg, transparent 20%, rgba(255,255,255,.55) 20% 32%, transparent 32% 42%, rgba(255,255,255,.4) 42% 47%, transparent 47%), linear-gradient(rgba(214,244,255,.75), rgba(255,255,255,.15)), var(--c); }
+.pat-17 .head { background: radial-gradient(circle at 30% 25%, rgba(255,255,255,.25), transparent 40%), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 70 66'%3E%3Cg stroke='%23fff' stroke-width='1.6' stroke-dasharray='3 2'%3E%3Cpath d='M4 38h17v17H4z' fill='%233d7ea6'/%3E%3Cpath d='M50 12h15v15H50z' fill='%23e9c46a'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 70px 66px no-repeat, var(--c); }
+
+/* saç: başın içinde, gözlerin arkasında; renk --h */
+.puppet .hair, .puppet .brow { position: absolute; inset: 0; pointer-events: none; }
+.puppet .hair::before, .puppet .hair::after, .puppet .brow::before, .puppet .brow::after { position: absolute; }
+.hair-1 .hair::before, .hair-3 .hair::before, .hair-6 .hair::before, .hair-7 .hair::before, .hair-11 .hair::before { content: ""; left: 1px; top: -4px; width: 68px; height: 27px; border-radius: 34px 34px 40% 40% / 27px 27px 7px 7px; background: linear-gradient(rgba(255,255,255,.2), transparent 60%), var(--h); }
+.hair-2 .hair::before { content: ""; left: -1px; top: -4px; width: 72px; height: 32px; background: linear-gradient(rgba(255,255,255,.2), transparent 60%), var(--h); border-radius: 36px 36px 8px 8px / 28px 28px 6px 6px; clip-path: polygon(0 0, 100% 0, 100% 100%, 90% 78%, 80% 96%, 68% 76%, 57% 96%, 45% 76%, 33% 96%, 21% 77%, 10% 100%, 0 90%); }
+.hair-3 .hair::after { content: ""; left: -8px; top: 8px; width: 86px; height: 60px; background: linear-gradient(var(--h), var(--h)) 0 0 / 15px 100% no-repeat, linear-gradient(var(--h), var(--h)) 100% 0 / 15px 100% no-repeat; border-radius: 14px 14px 9px 9px; }
+.hair-4 .hair::before { content: ""; left: -7px; top: -13px; width: 84px; height: 44px; background: radial-gradient(circle, var(--h) 0 9px, transparent 9.6px) -3px 18px / 84px 24px no-repeat, radial-gradient(circle at 9px 31px, var(--h) 0 9.5px, transparent 10px), radial-gradient(circle at 12px 18px, var(--h) 0 9.5px, transparent 10px), radial-gradient(circle at 23px 11px, var(--h) 0 9.5px, transparent 10px), radial-gradient(circle at 36px 8px, var(--h) 0 9.5px, transparent 10px), radial-gradient(circle at 50px 8px, var(--h) 0 9.5px, transparent 10px), radial-gradient(circle at 63px 12px, var(--h) 0 9.5px, transparent 10px), radial-gradient(circle at 73px 19px, var(--h) 0 9.5px, transparent 10px), radial-gradient(circle at 76px 31px, var(--h) 0 9.5px, transparent 10px), radial-gradient(circle at 26px 22px, var(--h) 0 9.5px, transparent 10px), radial-gradient(circle at 41px 20px, var(--h) 0 9.5px, transparent 10px), radial-gradient(circle at 56px 22px, var(--h) 0 9.5px, transparent 10px); }
+.hair-5 .hair::before { content: ""; left: 23px; top: -22px; width: 24px; height: 42px; background: linear-gradient(rgba(255,255,255,.3), transparent 60%), var(--h); clip-path: polygon(0 100%, 0 45%, 12% 12%, 28% 32%, 42% 0, 58% 28%, 76% 4%, 84% 34%, 100% 22%, 100% 100%, 50% 88%); }
+.hair-6 .hair::after { content: ""; left: -19px; top: 5px; width: 108px; height: 40px; background: radial-gradient(9px 18px at 10px 21px, var(--h) 97%, transparent), radial-gradient(9px 18px at 98px 21px, var(--h) 97%, transparent), radial-gradient(circle at 19px 7px, #ff5d8f 0 4px, transparent 4.6px), radial-gradient(circle at 89px 7px, #ff5d8f 0 4px, transparent 4.6px); }
+.hair-7 .hair::after { content: ""; left: 22px; top: -23px; width: 26px; height: 24px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, rgba(255,255,255,.35), transparent 50%), var(--h); box-shadow: inset 0 -4px 0 rgba(0,0,0,.15); }
+.hair-8 .hair::before { content: ""; left: -6px; top: -18px; width: 82px; height: 46px; background: linear-gradient(rgba(255,255,255,.25), transparent 60%), var(--h); clip-path: polygon(8% 100%, 0 55%, 13% 62%, 10% 22%, 27% 40%, 30% 4%, 45% 30%, 54% 0, 64% 30%, 78% 8%, 78% 40%, 93% 26%, 88% 62%, 100% 58%, 92% 100%, 80% 78%, 65% 90%, 50% 76%, 35% 90%, 20% 78%); }
+.hair-9 .hair::before { content: ""; left: -13px; top: -24px; width: 96px; height: 62px; border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,.12) 0 2px, transparent 2.6px) 0 0 / 8px 8px, var(--h); -webkit-mask: radial-gradient(33px 30px at 48px 74px, transparent 98%, #000); mask: radial-gradient(33px 30px at 48px 74px, transparent 98%, #000); }
+.hair-10 .hair::before { content: ""; left: -1px; top: -7px; width: 72px; height: 36px; background: linear-gradient(100deg, rgba(255,255,255,.25), transparent 50%), var(--h); border-radius: 30px 38px 10px 26px / 26px 30px 12px 26px; clip-path: polygon(0 0, 100% 0, 100% 96%, 84% 62%, 52% 58%, 22% 74%, 5% 100%, 0 90%); }
+.hair-11 .hair::after { content: ""; left: -11px; top: 14px; width: 92px; height: 54px; background: radial-gradient(7px 7.5px at 8px 7px, var(--h) 96%, transparent), radial-gradient(7px 7.5px at 8px 18px, var(--h) 96%, transparent), radial-gradient(7px 7.5px at 8px 29px, var(--h) 96%, transparent), radial-gradient(7px 7.5px at 8px 40px, var(--h) 96%, transparent), radial-gradient(7px 7.5px at 84px 7px, var(--h) 96%, transparent), radial-gradient(7px 7.5px at 84px 18px, var(--h) 96%, transparent), radial-gradient(7px 7.5px at 84px 29px, var(--h) 96%, transparent), radial-gradient(7px 7.5px at 84px 40px, var(--h) 96%, transparent), linear-gradient(#ff5d8f, #ff5d8f) 4px 45px / 8px 4px no-repeat, linear-gradient(#ff5d8f, #ff5d8f) 80px 45px / 8px 4px no-repeat; }
+
+/* kaşlar */
+.puppet:not(.brow-0) .brow::before, .puppet:not(.brow-0) .brow::after { content: ""; top: 23px; width: 15px; height: 3.5px; border-radius: 3px; background: #2b1a10; }
+.puppet:not(.brow-0) .brow::before { left: 14px; } .puppet:not(.brow-0) .brow::after { right: 14px; }
+.brow-2 .brow::before { transform: rotate(20deg); } .brow-2 .brow::after { transform: rotate(-20deg); }
+.brow-3 .brow::before { transform: rotate(-20deg); } .brow-3 .brow::after { transform: rotate(20deg); }
+.brow-4 .brow::after { transform: translateY(-4px) rotate(14deg); }
+.puppet.brow-5 .brow::before, .puppet.brow-5 .brow::after { height: 6.5px; width: 18px; top: 21px; border-radius: 6px 6px 3px 3px; }
+.puppet.brow-6 .brow::before { width: 42px; height: 5px; } .puppet.brow-6 .brow::after { display: none; }
+.puppet.brow-7 .brow::before, .puppet.brow-7 .brow::after { height: 7px; top: 21px; background: none; border-top: 3px solid #2b1a10; border-radius: 50% 50% 0 0; }
+
+/* gözler */
+.eye-9 .eyes i { overflow: hidden; }
+.eye-9 .eyes i::before { content: ""; position: absolute; left: -4px; right: -4px; top: -6px; height: 12px; background: var(--c); border-bottom: 2.5px solid rgba(0,0,0,.6); z-index: 1; transform: rotate(22deg); }
+.eye-9 .eyes i:last-child::before { transform: rotate(-22deg); }
+.eye-10 .eyes i::after { animation: none; left: 8px; } .eye-10 .eyes i:last-child::after { left: 0; }
+.eye-11 .eyes i { background: #b7e34b; } .eye-11 .eyes i::after { width: 4px; height: 13px; left: 5.5px; top: 2px; }
+.eye-12 .eyes i { background: linear-gradient(45deg, transparent 42%, #222 42% 58%, transparent 58%), linear-gradient(-45deg, transparent 42%, #222 42% 58%, transparent 58%); border-radius: 0; box-shadow: none; height: 15px; } .eye-12 .eyes i::after { display: none; }
+.eye-13 .eyes i::after { animation: none; top: 0; }
+.eye-14 .eyes i::after, .eye-15 .eyes i::after { width: 10px; height: 11px; left: 2.5px; top: 4px; background: radial-gradient(circle, #111 0 2.4px, transparent 3px), #2f9bff; }
+.eye-15 .eyes i::after { background: radial-gradient(circle, #111 0 2.4px, transparent 3px), #2fae57; }
+.eye-16 .eyes i::before { content: ""; position: absolute; left: 4px; top: 14px; width: 8px; height: 11px; background: #6fd0ff; border-radius: 50% 50% 50% 50% / 70% 70% 30% 30%; animation: tear 1.6s infinite; z-index: 2; }
+@keyframes tear { from { transform: translateY(-2px); opacity: 1; } to { transform: translateY(12px); opacity: 0; } }
+.eye-17 .eyes { gap: 3px; } .eye-17 .eyes::before { content: ""; order: 1; width: 17px; height: 19px; margin-top: -5px; border-radius: 50%; background: radial-gradient(circle at 50% 55%, #222 0 4px, transparent 4.6px), #fff; box-shadow: 0 1px 0 rgba(0,0,0,.2); } .eye-17 .eyes i:last-child { order: 2; }
+.eye-18 .eyes i { width: 16px; height: 16px; background: radial-gradient(circle at 6px 6px, #fff 0 1.2px, transparent 1.7px), radial-gradient(circle at 6px 10px, #fff 0 1.2px, transparent 1.7px), radial-gradient(circle at 10px 6px, #fff 0 1.2px, transparent 1.7px), radial-gradient(circle at 10px 10px, #fff 0 1.2px, transparent 1.7px), #2b2b33; box-shadow: inset 0 0 0 2px #55556a; } .eye-18 .eyes i::after { display: none; }
+
+/* ağızlar */
+.mouth-9 .mouth { background: none; border: 3px solid #4a1e1e; border-bottom: 0; border-radius: 14px 14px 0 0; height: 8px; bottom: 9px; }
+.mouth-10 .mouth { width: 32px; height: 13px; bottom: 8px; border-radius: 5px 5px 14px 14px; border: 2px solid #4a1e1e; background: linear-gradient(transparent 45%, #4a1e1e 45% 55%, transparent 55%), repeating-linear-gradient(90deg, #fff 0 5px, #4a1e1e 5px 6px); }
+.mouth-11 .mouth { width: 30px; height: 8px; bottom: 10px; border-radius: 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 8'%3E%3Cpath d='M2 5q3.5-6 6.5 0t6.5 0 6.500 0 6.500 0' fill='none' stroke='%234a1e1e' stroke-width='2.8' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat; }
+.mouth-12 .mouth { width: 26px; height: 13px; bottom: 7px; border-radius: 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 13'%3E%3Cpath d='M1 6Q8-1 13 3q5-4 12 3-5 6-12 6T1 6z' fill='%23d3123c'/%3E%3Cpath d='M2 6q11 3 22 0' fill='none' stroke='%237d0a22' stroke-width='1.400'/%3E%3C/svg%3E") center / contain no-repeat; }
+.mouth-13 .mouth { width: 32px; height: 8px; bottom: 10px; border-radius: 2px; background: linear-gradient(#777, #777) 0 50% / 100% 2px no-repeat, repeating-linear-gradient(90deg, #d9d9e0 0 3px, #666 3px 4.5px); }
+.mouth-13 .mouth::after { content: ""; position: absolute; right: -4px; top: 1px; width: 6px; height: 11px; border-radius: 2px; background: #ffd166; }
+.mouth-14 .mouth { width: 28px; height: 15px; bottom: 5px; border-radius: 50%; background: radial-gradient(circle, #fff 0 4px, #ff9ebb 4.5px 5.5px, transparent 6px), #6ec6ff; }
+.mouth-15 .mouth { width: 24px; height: 24px; bottom: -3px; border-radius: 50%; background: radial-gradient(circle at 32% 28%, #fff 0 3px, transparent 4px), #ff7bb5; opacity: .95; z-index: 5; }
+.mouth-16 .mouth { width: 15px; height: 15px; bottom: 6px; border-radius: 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 9.4.9 5.2a2.4 2.4 0 0 1 4.1-3 2.4 2.4 0 0 1 4.1 3z' fill='%23e5173f'/%3E%3C/svg%3E") center / contain no-repeat; }
+.mouth-17 .mouth { width: 34px; height: 15px; bottom: 6px; border-radius: 4px 4px 17px 17px; overflow: hidden; }
+.mouth-17 .mouth::before, .mouth-17 .mouth::after { content: ""; position: absolute; left: 0; right: 0; height: 6px; background: conic-gradient(from -30deg at 50% 100%, #fff 60deg, transparent 0) 0 0 / 7px 6px; }
+.mouth-17 .mouth::before { top: 0; transform: scaleY(-1); } .mouth-17 .mouth::after { bottom: 0; }
+.puppet.talking.mouth-9 .mouth, .puppet.talking.mouth-10 .mouth, .puppet.talking.mouth-11 .mouth, .puppet.talking.mouth-12 .mouth, .puppet.talking.mouth-13 .mouth, .puppet.talking.mouth-14 .mouth, .puppet.talking.mouth-15 .mouth, .puppet.talking.mouth-16 .mouth, .puppet.talking.mouth-17 .mouth { animation: chew .3s infinite alternate; }
+@keyframes chew { from { transform: translateX(-50%) scale(1); } to { transform: translateX(-50%) scale(1.12, .88); } }
+
+/* yüz ve gözlük */
+.face-10 .face::before, .face-10 .face::after { content: ""; top: 25px; width: 28px; height: 28px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 9.4.9 5.2a2.4 2.4 0 0 1 4.1-3 2.4 2.4 0 0 1 4.1 3z' fill='%23e5173f'/%3E%3C/svg%3E") center / contain no-repeat; opacity: .88; }
+.face-10 .face::before { left: 7px; } .face-10 .face::after { left: 35px; }
+.face-11 .face { background: linear-gradient(#f5f5f5, #f5f5f5) 0 32px / 70px 4px no-repeat; }
+.face-11 .face::before, .face-11 .face::after { content: ""; top: 28px; width: 27px; height: 20px; border: 3px solid #f5f5f5; border-radius: 3px; background: rgba(230,30,50,.72); }
+.face-11 .face::before { left: 8px; } .face-11 .face::after { left: 35px; background: rgba(20,120,255,.72); }
+.face-12 .face::before { content: ""; left: 27px; top: 38px; width: 16px; height: 16px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff 0 2px, transparent 3.5px), #e5173f; box-shadow: 0 2px 2px rgba(0,0,0,.3); }
+.face-13 .face { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 70 66'%3E%3Cg stroke='%232b2b2b' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M3 44l15 3M2 51h16M4 58l14-3M67 44l-15 3M68 51H52M66 58l-14-3'/%3E%3C/g%3E%3Cpath d='M31 44h8l-4 5z' fill='%23ff7b9c'/%3E%3C/svg%3E") 0 0 / 70px 66px no-repeat; }
+.face-14 .face::before { content: ""; left: 2px; top: 38px; width: 66px; height: 33px; border-radius: 10px 10px 50% 50% / 8px 8px 90% 90%; background: var(--h); -webkit-mask: radial-gradient(14px 7px at 33px 15px, transparent 97%, #000), linear-gradient(#000, #000); mask: radial-gradient(14px 7px at 33px 15px, transparent 97%, #000); clip-path: polygon(0 0, 12% 0, 26% 30%, 50% 22%, 74% 30%, 88% 0, 100% 0, 100% 100%, 0 100%); }
+.face-15 .face::before { content: ""; left: 27px; top: 58px; width: 16px; height: 17px; background: var(--h); clip-path: polygon(0 0, 100% 0, 78% 60%, 50% 100%, 22% 60%); }
+.face-16 .face::before { content: ""; left: 24px; top: 39px; width: 22px; height: 15px; border-radius: 50%; background: radial-gradient(2.4px 3.6px at 7px 8px, #a33a5b 97%, transparent), radial-gradient(2.4px 3.6px at 15px 8px, #a33a5b 97%, transparent), #ff9fba; box-shadow: 0 1px 2px rgba(0,0,0,.3); }
+.face-17 .face::before, .face-17 .face::after { content: ""; top: 46px; width: 15px; height: 10px; background: linear-gradient(#e5173f 0 35%, transparent 35% 60%, #fff 60%); }
+.face-17 .face::before { left: 4px; transform: rotate(8deg); } .face-17 .face::after { right: 4px; transform: rotate(-8deg); }
+.face-18 .face { background: linear-gradient(12deg, transparent 47%, #fff 47% 50%, transparent 50%) 0 34px / 16px 14px no-repeat, linear-gradient(-12deg, transparent 47%, #fff 47% 50%, transparent 50%) 54px 34px / 16px 14px no-repeat; }
+.face-18 .face::before { content: ""; left: 12px; top: 43px; width: 46px; height: 21px; border-radius: 6px 6px 18px 18px; background: repeating-linear-gradient(#a9dcf0 0 5px, #8bc8e0 5px 6px); box-shadow: 0 1px 2px rgba(0,0,0,.3); }
+.face-19 .face::before { content: ""; left: 48px; top: 48px; width: 5px; height: 5px; border-radius: 50%; background: #3a1d0d; }
+.face-20 .face { background: linear-gradient(#222, #222) 0 35px / 70px 7px no-repeat; }
+.face-20 .face::before { content: ""; left: 8px; top: 26px; width: 54px; height: 24px; border: 3px solid #f5f5f5; border-radius: 12px 12px 14px 14px; background: linear-gradient(120deg, rgba(255,255,255,.7) 0 14%, transparent 14% 22%, rgba(255,255,255,.4) 22% 27%, transparent 27%), linear-gradient(90deg, #ff7b00, #f72585 50%, #4361ee); }
+
+/* kulak ve boynuzlar */
+.ear-8 .ears::before, .ear-8 .ears::after { content: ""; top: -7px; width: 26px; height: 26px; border-radius: 50%; background: #1d1d22; }
+.ear-8 .ears::before { left: -4px; } .ear-8 .ears::after { right: -4px; }
+.ear-9 .ears::before, .ear-9 .ears::after { content: ""; top: 6px; width: 34px; height: 44px; border-radius: 60% 40% 45% 55%; background: radial-gradient(11px 16px at 52% 50%, rgba(255,179,198,.8) 97%, transparent), var(--c); filter: brightness(.92); }
+.ear-9 .ears::before { left: -22px; } .ear-9 .ears::after { right: -22px; transform: scaleX(-1); }
+.ear-10 .ears::before, .ear-10 .ears::after { content: ""; top: -19px; width: 28px; height: 36px; clip-path: polygon(50% 0, 100% 100%, 0 100%); background: linear-gradient(#2b1a10 0 32%, transparent 32%), var(--c); }
+.ear-10 .ears::before { left: -4px; transform: rotate(-20deg); } .ear-10 .ears::after { right: -4px; transform: rotate(20deg); }
+.ear-11 .ears::before, .ear-11 .ears::after { content: ""; top: -13px; width: 24px; height: 30px; border: 0 solid #efe3c2; border-left-width: 9px; border-bottom-width: 9px; border-radius: 0 0 0 26px; }
+.ear-11 .ears::before { left: -13px; } .ear-11 .ears::after { right: -13px; transform: scaleX(-1); }
+.ear-12 .ears::before, .ear-12 .ears::after { content: ""; top: 17px; width: 30px; height: 22px; background: var(--c); clip-path: polygon(0 0, 100% 25%, 100% 100%, 55% 90%); filter: brightness(.9); }
+.ear-12 .ears::before { left: -20px; } .ear-12 .ears::after { right: -20px; transform: scaleX(-1); }
+.ear-13 .ears::before, .ear-13 .ears::after { content: ""; top: -29px; width: 32px; height: 42px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 42'%3E%3Cpath d='M26 41Q22 24 8 6M20 24Q10 24 3 18M15 14Q18 8 17 2' fill='none' stroke='%238a5a2b' stroke-width='4.500' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat; }
+.ear-13 .ears::before { left: -13px; } .ear-13 .ears::after { right: -13px; transform: scaleX(-1); }
+.ear-14 .ears::before, .ear-14 .ears::after { content: ""; top: -2px; width: 34px; height: 36px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 36'%3E%3Cpath d='M32 8Q18-2 8 9T9 29q9 5 13-3t-6-9' fill='none' stroke='%23c9ad7c' stroke-width='7.500' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat; }
+.ear-14 .ears::before { left: -18px; } .ear-14 .ears::after { right: -18px; transform: scaleX(-1); }
+.ear-15 .ears::before { content: ""; left: -5px; top: -8px; width: 84px; height: 48px; border: 6px solid #2b2b33; border-bottom: 0; border-radius: 42px 42px 0 0; }
+.ear-15 .ears::after { content: ""; left: -11px; top: 20px; width: 96px; height: 28px; border-radius: 9px; background: linear-gradient(90deg, #ef476f 0 14px, transparent 14px 82px, #ef476f 82px); }

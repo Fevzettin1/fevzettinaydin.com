@@ -6,7 +6,7 @@
 'use strict';
 
 const PACKS = root.ANV_PACKS;
-const PROTO = 2; // ev sahibi ile katılan aynı sürümü kullanmalı
+const PROTO = 3; // ev sahibi ile katılan aynı sürümü kullanmalı
 const BOARD_SIZES = [12, 16, 20, 24, 30, 36, 42, 48];
 const DEFAULT_BOARD = 24;
 const MAX_PLAYERS = 8;
@@ -14,8 +14,8 @@ const DRUM_MS = 2800;
 const RESULT_MS = 2800;
 const OFFLINE_SKIP_MS = 20000;
 const DROP_GRACE_MS = 4000;
-const AVATAR_KEYS = ['c', 'h', 'p', 'k', 'e', 'm', 'f', 'a'];
-const AVATAR_COLORS = 18;
+const AVATAR_KEYS = ['c', 'h', 'p', 'k', 'e', 'm', 'f', 'a', 's', 'r', 'q'];
+const AVATAR_COLORS = 30;
 const REACTIONS = ['🎉', '😂', '🤣', '😅', '😍', '🥰', '😘', '😎', '🤔', '🧐', '🤭', '🙈',
   '😱', '🤯', '😴', '😜', '🥳', '🤦', '👏', '👍', '👎', '🙏', '💪', '🔥', '❤️', '💔', '💯', '🍿', '🐱', '👀'];
 const TURN_TIMES = [0, 30, 45, 60, 90, 120];
@@ -37,15 +37,20 @@ function intIn(v, min, max, def) { v = Number(v); return Number.isInteger(v) && 
 function sanitizeAvatar(a) {
   a = a || {};
   const out = {};
-  for (const k of AVATAR_KEYS) out[k] = intIn(a[k], 0, k === 'c' ? AVATAR_COLORS - 1 : 40, k === 'c' ? randInt(AVATAR_COLORS) : 0);
+  for (const k of AVATAR_KEYS) out[k] = intIn(a[k], 0, k === 'c' ? AVATAR_COLORS - 1 : 60, k === 'c' ? randInt(AVATAR_COLORS) : 0);
   return out;
 }
-// seçili paketlerdeki kartlar (aynı isimli kartlar bir kez sayılır)
+// seçili paketlerdeki kartlar, karışık sırada (aynı isimli ya da aynı resimli kartlardan yalnızca biri)
 function cardPool(packs) {
-  const byName = new Map();
-  for (const k of packs) for (const c of PACKS[k].cards) byName.set(c.n, c);
-  return [...byName.values()];
+  const names = new Set(), pics = new Set();
+  return shuffle(packs.flatMap(k => PACKS[k].cards)).filter(c => {
+    const pic = c.img || c.e;
+    if (names.has(c.n) || pics.has(pic)) return false;
+    names.add(c.n); pics.add(pic);
+    return true;
+  });
 }
+function poolSize(packs) { return new Set(packs.flatMap(k => PACKS[k].cards.map(c => c.img || c.e))).size; }
 function info() {
   return {
     packs: Object.entries(PACKS).map(([key, p]) => ({ key, name: p.name, emoji: p.emoji, count: p.cards.length })),
@@ -67,6 +72,8 @@ function createEngine(opts) {
     phase: 'lobby', // lobby | playing | roundEnd | gameOver
     round: 0,
     settings: { packs: ['hayvanlar'], rounds: 3, turnTime: 60, boardSize: DEFAULT_BOARD },
+    order: [],     // oyun başında bir kez karılan sıra, oyun bitene kadar değişmez
+    starter: 0,    // sıradaki turu başlatacak oyuncunun order içindeki yeri
     game: null,
   };
 
@@ -82,10 +89,15 @@ function createEngine(opts) {
   function startRound() {
     clearTimers();
     room.round++;
-    const board = shuffle(cardPool(room.settings.packs)).slice(0, room.settings.boardSize || DEFAULT_BOARD);
-    const participants = room.players.filter(p => p.online).map(p => p.id);
-    const shift = (room.round - 1) % participants.length; // her turda başlayan oyuncu değişsin
-    const order = participants.slice(shift).concat(participants.slice(0, shift));
+    const board = cardPool(room.settings.packs).slice(0, room.settings.boardSize || DEFAULT_BOARD);
+    // sonradan katılanlar sıranın sonuna eklenir; her turu bir sonraki oyuncu başlatır
+    for (const p of room.players) if (!room.order.includes(p.id)) room.order.push(p.id);
+    const n = room.order.length;
+    const online = pid => { const p = findPlayer(pid); return !!p && p.online; };
+    let st = room.starter % n;
+    for (let i = 0; i < n && !online(room.order[st]); i++) st = (st + 1) % n;
+    const order = room.order.slice(st).concat(room.order.slice(0, st)).filter(online);
+    room.starter = (st + 1) % n;
     const idx = shuffle(board.map((_, i) => i));
     const g = {
       board, order,
@@ -140,15 +152,21 @@ function createEngine(opts) {
     advance();
   }
 
-  function advance() {
+  // sıra bitince kime geçecek (yalnız kaldıysa yine aynı oyuncu; kimse kalmadıysa null)
+  function nextPid() {
     const g = room.game;
     const n = g.order.length;
     const cur = Math.max(0, g.order.indexOf(g.turnPid));
     for (let i = 1; i <= n; i++) {
       const cand = g.order[(cur + i) % n];
-      if (g.status[cand] === 'playing' && findPlayer(cand)) { startTurn(cand); return; }
+      if (g.status[cand] === 'playing' && findPlayer(cand)) return cand;
     }
-    endRound();
+    return null;
+  }
+
+  function advance() {
+    const pid = nextPid();
+    if (pid) startTurn(pid); else endRound();
   }
 
   function endRound() {
@@ -206,6 +224,8 @@ function createEngine(opts) {
     room.players.splice(i, 1);
     if (byeReason) sendTo(pid, { t: 'bye', reason: byeReason });
     streams.delete(pid);
+    const oi = room.order.indexOf(pid);
+    if (oi >= 0) { room.order.splice(oi, 1); if (oi < room.starter) room.starter--; }
     if (pid === room.ownerId) { close('Oda sahibi odayı kapattı'); return; }
     const g = room.game;
     if (g && room.phase === 'playing') {
@@ -262,6 +282,7 @@ function createEngine(opts) {
         board: g.board,
         myElim: g.elim[me.id] ? [...g.elim[me.id]] : [],
         turnPid: g.turnPid,
+        nextPid: g.turnPid ? nextPid() : null,
         turnLeft: g.turnEndsAt ? Math.max(0, g.turnEndsAt - now) : null,
         reveal: r ? {
           pid: r.pid, idx: r.idx, stage: r.stage, id: r.id,
@@ -274,7 +295,7 @@ function createEngine(opts) {
     }
     return {
       code: room.code, you: me.id, hostId: room.hostId, phase: room.phase, round: room.round,
-      settings: room.settings, pool: cardPool(room.settings.packs).length, players, game,
+      settings: room.settings, pool: poolSize(room.settings.packs), players, game, order: room.order,
     };
   }
 
@@ -308,6 +329,8 @@ function createEngine(opts) {
       if (room.players.filter(x => x.online).length < 2) return fail('En az 2 bağlı oyuncu gerekli');
       for (const x of room.players) x.score = 0;
       room.round = 0;
+      room.order = shuffle(room.players.map(x => x.id));
+      room.starter = 0;
       startRound();
     },
     answer(p, b) {
@@ -353,7 +376,7 @@ function createEngine(opts) {
     lobby(p) {
       if (!isHost(p)) return fail('Lobiye yalnızca oda sahibi döndürebilir');
       clearTimers();
-      room.phase = 'lobby'; room.game = null; room.round = 0;
+      room.phase = 'lobby'; room.game = null; room.round = 0; room.order = []; room.starter = 0;
     },
     kick(p, b) {
       if (!isHost(p)) return fail('Yalnızca oda sahibi çıkarabilir');
