@@ -1002,7 +1002,7 @@ document.addEventListener('click', e => {
     case 'nextBtn': act('next'); break;
     case 'againBtn': act('lobby'); break;
     case 'menuLobby': if (confirm('Oyun bitirilip herkes lobiye dönsün mü?')) { $('#menuLayer').classList.add('hidden'); act('lobby'); } break;
-    case 'menuLeave': case 'lobbyLeave': leave(); break;
+    case 'menuLeave': case 'lobbyLeave': case 'roundLeave': case 'overLeave': leave(); break;
     case 'soundBtn':
       S.sound = !S.sound; localStorage.setItem('anv_sound', S.sound ? '1' : '0');
       $('#soundBtn').textContent = S.sound ? '🔊' : '🔇';

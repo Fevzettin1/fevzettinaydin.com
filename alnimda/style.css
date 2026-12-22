@@ -277,6 +277,7 @@ input:focus { box-shadow: inset 0 2px 4px rgba(0,0,0,.15), 0 0 0 3px var(--accen
 .modal.small { max-width: 340px; }
 .modal h2 { margin: 0 0 6px; text-align: center; }
 .modal .muted { color: #8a7458; }
+.modal .muted:empty { display: none; }
 .modal .btn { box-shadow: 0 4px 0 #c9b48a; background: #fff; }
 .modal .btn.primary { background: var(--accent); box-shadow: 0 4px 0 #b5711d; }
 .modal .btn.danger { background: #f6d5cc; }
